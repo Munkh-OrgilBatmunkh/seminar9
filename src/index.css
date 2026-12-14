@@ -139,20 +139,20 @@ summary:focus-visible {
 }
 .art {
   margin: 0;
-  background: var(--sand);
-  border-radius: 6px;
-  padding: 40px 10px 12px;
-  text-align: center;
 }
-.art .emoji {
-  font-size: 5.5rem;
+.art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
 }
 .art figcaption {
   font:
     italic 0.9rem Lora,
     serif;
   color: var(--mute);
-  margin-top: 14px;
+  margin-top: 12px;
+  text-align: right;
 }
 .strip {
   display: grid;

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { profile, chapters, bug, next, coffee } from './content'
+import heroImg from './assets/hero.png'
 import './index.css'
 
 const fmt = (n) => n.toLocaleString('en-US') + '₮'
@@ -126,14 +127,11 @@ export default function App() {
               {'</>'} {profile.course}
             </p>
           </div>
-          <figure
-            className="art"
-            role="img"
-            aria-label="Зурагны оронд: кофе, зөөврийн компьютер"
-          >
-            <div className="emoji" aria-hidden="true">
-              💻☕
-            </div>
+          <figure className="art">
+            <img
+              src={heroImg}
+              alt="Зөөврийн компьютер, зүрх хэлбэртэй латте кофе, кофены үр"
+            />
             <figcaption>{profile.quote}</figcaption>
           </figure>
         </section>
@@ -155,7 +153,7 @@ export default function App() {
               <article className="card" key={c.no}>
                 <div className="card-top">
                   <span className="ico">{c.icon}</span>
-                  <small>БҮЛЭГ {c.no}</small>
+                  <small>Шат {c.no}</small>
                 </div>
                 <small className="topic">{c.topic}</small>
                 <h3>{c.title}</h3>

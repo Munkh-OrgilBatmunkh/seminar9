@@ -151,15 +151,28 @@ window.tests = tests;
 `,
   },
   {
-    no: '14',
-    topic: 'Бүгдийг нэгтгэх',
+    no: '13',
+    topic: 'Админ',
     icon: '✨',
-    title: 'Цэгүүдийг холбох нь',
-    text: 'Энэ хуудас жижиг зүйлсийг нэгтгэдэг. Санааг хэрэгтэй зүйл болгож, нэг ажилладаг хэсгээр нэмсээр байна.',
-    tip: 'Ахиц гэдэг жижиг ялалтуудын цуглуулга.',
-    code: `localStorage.setItem(
-  "list", JSON.stringify(list)
-);`,
+    title: 'Төгсгөлийн төсөл',
+    text: 'админ хуудас нь authHeaders туслах функцээр Bearer токен илгээж /api/admin/products API-аас барааны жагсаалтыг ачаалахдаа loading, error, хоосон төлөв болон хүснэгтийг удирддаг ба createProduct функцээр нэр, үнийн валидац хийж шинэ барааг илгээн амжилттай болвол талбаруудыг цэвэрлээд жагсаалтыг дахин шинэчилдэг.',
+    tip: 'formatPrice(value) дээр value тоо биш (null эсвэл undefined) үед toLocaleString() алдаа өгөхөөс сэргийлж Number(value ?? 0).toLocaleString("en-US") гэж найдвартай хөрвүүлэх',
+    code: `async function loadProducts() {
+      setError(null);
+      setLoading(true);
+      try {
+const response = await fetch(API, { headers: authHeaders() });
+if (!response.ok) {
+ throw new Error(HTTP {response.status});
+}
+const data = await response.json();
+ setProducts(Array.isArray(data) ? data : data.products ?? []);
+      } catch (err) {
+              setError(err instanceof Error ? err.message : "Алдаа гарлаа");
+      } finally {
+              setLoading(false);
+      }
+}`,
   },
 ]
 
